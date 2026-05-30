@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Worldwide Anime Vibe Matcher</title>
+    <style>
+        /* 1. ZERO GLITCH - FORCE HIDE ALL BLOGGER ELEMENTS */
+        #header-wrapper, .header-outer, #sidebar-wrapper, .sidebar-outer,
+        #footer-wrapper, .footer-outer, .blog-pager, .post-footer,
+        .comments, #blog-pager, .attribution, .widget, .vcard, 
+        .post-author, .post-timestamp, .feed-links {
+            display: none !important;
+            opacity: 0 !important;
+            visibility: hidden !important;
+            height: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        /* Full Screen Android/iOS App Layout */
+        html, body {
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 100% !important;
+            min-height: 100vh !important;
+            background: #05020c !important;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: #ffffff;
+            overflow-x: hidden !important;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Premium Cyberpunk Wrapper */
+        .main-app {
+            width: 100%;
+            max-width: 460px;
+            margin: 15px;
+            padding: 25px;
+            background: rgba(13, 6, 28, 0.95);
+            border: 2px solid #00f2fe;
+            border-radius: 24px;
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.25), inset 0 0 15px rgba(255, 0, 127, 0.1);
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 22pt;
+            margin: 0 0 5px 0;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #ff007f;
+            text-shadow: 0 0 10px rgba(255, 0, 127, 0.5);
+            font-weight: 900;
+        }
+
+        .tagline {
+            font-size: 10pt;
+            color: #8c7fa6;
+            margin-bottom: 25px;
+        }
+
+        /* Styled Input Box */
+        .input-box-wrapper {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            font-size: 9pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #00f2fe;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"] {
+            width: 100% !important;
+            padding: 15px !important;
+            background: #120924 !important;
+            border: 1.5px solid rgba(255, 0, 127, 0.4) !important;
+            border-radius: 14px !important;
+            color: #ffffff !important;
+            font-size: 11pt !important;
+            box-sizing: border-box !important;
+            outline: none !important;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            border-color: #00f2fe !important;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.4) !important;
+        }
+
+        /* Neon Action Button */
+        .btn-match {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(45deg, #00f2fe, #ff007f);
+            border: none;
+            border-radius: 14px;
+            color: #ffffff;
+            font-size: 11pt;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 0, 127, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-match:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.6);
+        }
+
+        /* Result Area */
+        .result-card {
+            margin-top: 25px;
+            background: #070312;
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: left;
+            display: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            background: rgba(255, 0, 127, 0.15);
+            border: 1px solid #ff007f;
+            color: #ff007f;
+            font-size: 8.5pt;
+            font-weight: 700;
+            border-radius: 8px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .res-title {
+            font-size: 10pt;
+            color: #00f2fe;
+            font-weight: 700;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .res-text {
+            font-size: 11pt;
+            color: #e2d9f3;
+            background: rgba(255,255,255,0.03);
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            word-wrap: break-word;
+        }
+
+        .copy-btn {
+            background: transparent;
+            border: 1px solid #00f2fe;
+            color: #00f2fe;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 8.5pt;
+            cursor: pointer;
+            font-weight: 600;
+            float: right;
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: #00f2fe;
+            color: #05020c;
+        }
+
+        .clearfix::after {
+            content: "";
+            clear: both;
+            display: table;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-app">
+        <h1>ANIME VIBE MATCH</h1>
+        <div class="tagline">Get unlimited worldwide anime bios & fonts based on your name</div>
+
+        <div class="input-box-wrapper">
+            <label for="userName">Enter Your Name</label>
+            <input type="text" id="userName" placeholder="Type your name here..." autocomplete="off">
+        </div>
+
+        <button class="btn-match" onclick="generateWorldwideVibe()">Match My Vibe ⚡</button>
+
+        <div class="result-card" id="resultCard">
+            <div id="animeBadge" class="badge">Naruto Vibe</div>
+            
+            <div class="clearfix">
+                <div class="res-title">Stylish Anime Font Name</div>
+                <button class="copy-btn" onclick="copyData('fontText')">Copy</button>
+            </div>
+            <div class="res-text" id="fontText">-</div>
+
+            <div class="clearfix">
+                <div class="res-title">Instagram Aesthetic Bio</div>
+                <button class="copy-btn" onclick="copyData('bioText')">Copy</button>
+            </div>
+            <div class="res-text" id="bioText">-</div>
+
+            <div class="res-title">Suggested Editing Style</div>
+            <div class="res-text" id="editStyleText" style="margin-bottom: 0;">-</div>
+        </div>
+    </div>
+
+    <script>
+        // Massive Worldwide Anime Database
+        var animeDatabase = [
+            { name: "Naruto Shippuden", bio: "🥷 || Dattebayo! || Moving forward to become Hokage 🦊\n⚡ Shadow clone style\n⛓️ Breaking the chains of hatred.", edit: "CapCut Transition: Slow zoom with warm orange lighting & Kunai sfx." },
+            { name: "One Piece / Luffy", bio: "👒 || King of the Pirates 🏴‍☠️\n🍖 Simple dreams, infinite freedom\n🌊 Gear 5 Activated | Joyboy returns.", edit: "CapCut Filter: High contrast, dramatic ocean lightning cuts." },
+            { name: "Jujutsu Kaisen", bio: "🤞 || Domain Expansion: Infinite Void 👁️‍🗨️\n🩸 Cursed Energy user\n💀 Honored throughout heaven and earth.", edit: "CapCut Style: Heavy motion blur, deep purple neon flash cuts." },
+            { name: "Demon Slayer", bio: "⚔️ || Total Concentration Breathing 🌊\n🌸 Protecting the family at all costs\n🔥 Set your heart ablaze!", edit: "CapCut Style: High-speed slow-mo tracking shots with flame/water overlays." },
+            { name: "Attack on Titan", bio: "🕊️ || Tatakae. If you don't fight, you die 🩸\n🧱 Beyond the walls lies freedom\n⚡ The Rumbling is coming.", edit: "CapCut Edit: Muted 90s grain filter, shaky camera effect, dark cinematic look." },
+            { name: "Dragon Ball Z", bio: "☄️ || Pushing beyond the limits. Zenkai Power 🈴\n👑 Super Saiyan Aura\n💫 Training to surpass the Gods.", edit: "CapCut Transition: High shake blur with sudden flash bright neon filters." },
+            { name: "Death Note / Mikami", bio: "📓 || Delete. Delete. DELETE! ⚖️\n👁️ Shingami eyes active\n⚖️ Creating a perfect clean world.", edit: "CapCut Edit: Red and black grading, typewriter effect with page flip sound." },
+            { name: "Tokyo Ghoul", bio: "☕ || What's 1000 minus 7? 🩸\n🫀 Tragedy is the art of life\n🎭 Just a ghoul in a human world.", edit: "CapCut Effect: Sudden invert flash, dark aesthetic overlay, finger crack transition." },
+            { name: "Solo Leveling", bio: "⚔️ || System Active... ERADICATE 👑\n👑 Arise. The shadow king commands\n📈 Leveling up in the dark.", edit: "CapCut Edit: Intense blue electric glow lines, glitch transition effects." },
+            { name: "Lookism / Dark Web", bio: "🔥 || Absolute Power & Perfect Body 🎭\n🚬 Allied Crew Leader\n👊 Dictating the streets with pure strength.", edit: "CapCut Style: Fast beat-sync flash, smooth 4K velocity blur edits." }
+        ];
+
+        // Diverse Premium Font Creators
+        var fontStyles = [
+            { pre: "『", post: "』 ☠️" },
+            { pre: "彡 [", post: " ] 彡" },
+            { pre: "⚡ 𝖁𝖎𝖇𝖊 // ", post: " ⚡" },
+            { pre: "🪦 𝔡𝔞𝔯𝔨_ ", post: " 🪦" },
+            { pre: "【 ", post: " 】 亗" },
+            { pre: "🌌 𝘚𝘱𝘢𝘤𝘦_ ", post: " 🌌" }
+        ];
+
+        function generateWorldwideVibe() {
+            var inputName = document.getElementById('userName').value.trim();
+            if (inputName === "") {
+                alert("Please enter your name first!");
+                return;
+            }
+
+            // Smart Infinite Selection based on Name length and character values
+            var codeSum = 0;
+            for (var i = 0; i < inputName.length; i++) {
+                codeSum += inputName.charCodeAt(i);
+            }
+
+            // Pick random but fixed anime & font for that specific name string
+            var animeIndex = codeSum % animeDatabase.length;
+            var fontIndex = codeSum % fontStyles.length;
+
+            var chosenAnime = animeDatabase[animeIndex];
+            var chosenFont = fontStyles[fontIndex];
+
+            // Set Data on Screen
+            document.getElementById('animeBadge').innerText = chosenAnime.name + " Vibe";
+            document.getElementById('fontText').innerText = chosenFont.pre + inputName + chosenFont.post;
+            document.getElementById('bioText').innerText = chosenAnime.bio;
+            document.getElementById('editStyleText').innerText = chosenAnime.edit;
+
+            // Animate and show the card without any layout breakdown
+            var card = document.getElementById('resultCard');
+            card.style.display = 'block';
+        }
+
+        function copyData(elementId) {
+            var textToCopy = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(textToCopy).then(function() {
+                alert("Copied to clipboard successfully!");
+            }).catch(function() {
+                alert("Failed to copy automatically.");
+            });
+        }
+    </script>
+</body>
+          </html>
+  
